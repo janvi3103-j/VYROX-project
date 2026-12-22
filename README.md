@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Myntra Smart Outfit Builder & Size-Confidence Storefront
 
 A hackathon prototype concept for helping online fashion shoppers discover products, create complete outfits, make more confident size decisions, and complete a simulated shopping journey.
@@ -43,3 +44,6 @@ The team's target is one connected, demonstrable shopping journey rather than se
 ## Repository status
 
 **Initial documentation commit.** Source code, setup instructions, API documentation, and deployment details will be added as development progresses.
+=======
+# New-Project
+>>>>>>> ec6adbb57178451cef375d0c1038e550ba11304a
