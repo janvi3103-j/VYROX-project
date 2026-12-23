@@ -1,0 +1,337 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-alabaster: #FAF9F6;
+  --color-stone-soft: #F2F0EC;
+  --color-stone-line: #E5E1D9;
+  --color-ink: #0D0D0D;
+  --color-ink-muted: #5C5954;
+  --color-cobalt: #1E3A8A;
+  --color-sage: #245C4B;
+  --color-terracotta: #A8573B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF9F6;
+    color: #0D0D0D;
+    font-family: var(--font-sans);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark {
+    background-color: #0A0A0C;
+    color: #F5F3EE;
+    color-scheme: dark;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FAF9F6;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark body {
+    background-color: #0A0A0C;
+    color: #F5F3EE;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Editorial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF9F6;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9C3B8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8F897F;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0A0A0C;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #33333A;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #52525C;
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 34s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Soft editorial glass */
+.glass-panel {
+  background: rgba(250, 249, 246, 0.8);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(13, 13, 13, 0.08);
+}
+
+html.dark .glass-panel {
+  background: rgba(14, 14, 18, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.glass-dark {
+  background: rgba(13, 13, 13, 0.76);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Scan line shimmer for Fit Twin simulation */
+@keyframes scanSweep {
+  0% { transform: translateY(0%); opacity: 0.9; }
+  50% { transform: translateY(100%); opacity: 0.9; }
+  100% { transform: translateY(0%); opacity: 0.9; }
+}
+.animate-scan {
+  animation: scanSweep 2.6s ease-in-out infinite;
+}
+
+/* Minimal range slider */
+input[type="range"].styleiq-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: #DCD7CE;
+  border-radius: 999px;
+  outline: none;
+}
+input[type="range"].styleiq-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #0D0D0D;
+  border: 2px solid #FAF9F6;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+input[type="range"].styleiq-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+input[type="range"].styleiq-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #0D0D0D;
+  border: 2px solid #FAF9F6;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+html.dark input[type="range"].styleiq-slider {
+  background: rgba(255, 255, 255, 0.22);
+}
+html.dark input[type="range"].styleiq-slider::-webkit-slider-thumb {
+  background: #F5F3EE;
+  border: 2px solid #0A0A0C;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+html.dark input[type="range"].styleiq-slider::-moz-range-thumb {
+  background: #F5F3EE;
+  border: 2px solid #0A0A0C;
+}
+
+input[type="range"].styleiq-slider-dark {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  outline: none;
+}
+input[type="range"].styleiq-slider-dark::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #FAF9F6;
+  border: 2px solid #0D0D0D;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+input[type="range"].styleiq-slider-dark::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+input[type="range"].styleiq-slider-dark::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #FAF9F6;
+  border: 2px solid #0D0D0D;
+  cursor: pointer;
+}
+
+/* =====================================================================
+   LUXURY OBSIDIAN DARK MODE — Semantic Surface & Text Palette Mapping
+   Preserves product photography & intentional dark editorial bands.
+   ===================================================================== */
+@layer utilities {
+  html.dark .bg-\[\#FAF9F6\],
+  html.dark .bg-\[\#FAF9F6\]\/90,
+  html.dark .bg-\[\#FAF9F6\]\/85 {
+    background-color: #0E0E11;
+  }
+
+  html.dark .bg-white,
+  html.dark .bg-white\/95,
+  html.dark .bg-white\/92,
+  html.dark .bg-white\/85,
+  html.dark .bg-white\/80 {
+    background-color: #151519;
+  }
+
+  html.dark .bg-\[\#F2F0EC\],
+  html.dark .bg-\[\#F2F0EC\]\/60,
+  html.dark .bg-\[\#F2F0EC\]\/50,
+  html.dark .bg-\[\#F2F0EC\]\/40 {
+    background-color: #1C1C21;
+  }
+
+  html.dark .bg-\[\#ECE8DF\],
+  html.dark .bg-\[\#ECE8E0\] {
+    background-color: #17171B;
+  }
+
+  html.dark .bg-\[\#DCD7CE\] {
+    background-color: #2E2E35;
+  }
+
+  html.dark .border-\[\#E5E1D9\],
+  html.dark .border-\[\#E5E1D9\]\/80,
+  html.dark .border-\[\#E5E1D9\]\/60,
+  html.dark .border-\[\#DCD7CE\] {
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  html.dark .divide-\[\#E5E1D9\] > :not(:last-child) {
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  html.dark .border-\[\#0D0D0D\] {
+    border-color: rgba(245, 243, 238, 0.75);
+  }
+
+  html.dark .text-\[\#0D0D0D\] {
+    color: #F5F3EE;
+  }
+
+  html.dark .text-\[\#5C5954\] {
+    color: #ABA69C;
+  }
+
+  html.dark .text-\[\#8F897F\] {
+    color: #847F76;
+  }
+
+  html.dark .text-\[\#1E3A8A\] {
+    color: #8FA8FF;
+  }
+
+  html.dark .text-\[\#245C4B\] {
+    color: #6EE7B7;
+  }
+
+  html.dark .hover\:bg-\[\#F2F0EC\]:hover,
+  html.dark .hover\:bg-\[\#E7E3DA\]:hover {
+    background-color: #24242A;
+  }
+
+  html.dark .hover\:bg-white:hover {
+    background-color: #202026;
+  }
+
+  html.dark .hover\:text-\[\#0D0D0D\]:hover {
+    color: #FFFFFF;
+  }
+
+  html.dark .hover\:border-\[\#0D0D0D\]:hover {
+    border-color: #F5F3EE;
+  }
+
+  html.dark button.hover\:bg-\[\#0D0D0D\]:hover,
+  html.dark a.hover\:bg-\[\#0D0D0D\]:hover {
+    background-color: #F5F3EE;
+    color: #0A0A0C;
+  }
+
+  /* Keep primary solid CTAs crisp in dark mode (ivory ink pills on obsidian canvas) */
+  html.dark button.bg-\[\#0D0D0D\],
+  html.dark a.bg-\[\#0D0D0D\],
+  html.dark button.bg-\[\#0D0D0D\]\/92 {
+    background-color: #F5F3EE;
+    color: #0A0A0C;
+    border-color: #F5F3EE;
+  }
+
+  html.dark button.bg-\[\#0D0D0D\]:hover,
+  html.dark a.bg-\[\#0D0D0D\]:hover,
+  html.dark button.bg-\[\#0D0D0D\]\/92:hover {
+    background-color: #8FA8FF;
+    color: #0A0A0C;
+    border-color: #8FA8FF;
+  }
+
+  /* Form controls readability */
+  html.dark select,
+  html.dark input[type="text"],
+  html.dark input[type="email"] {
+    color: #F5F3EE;
+  }
+
+  html.dark select option {
+    background-color: #151519;
+    color: #F5F3EE;
+  }
+
+  /* Subtle dark-mode elevation for intentionally dark telemetry cards */
+  html.dark section.bg-\[\#0D0D0D\],
+  html.dark footer.bg-\[\#0D0D0D\],
+  html.dark div.bg-\[\#0D0D0D\] {
+    background-color: #0F0F13;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Line clamp helper */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
